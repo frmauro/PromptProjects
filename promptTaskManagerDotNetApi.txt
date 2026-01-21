@@ -1,0 +1,120 @@
+Você é um engenheiro de software sênior / arquiteto de soluções responsável por projetar e implementar uma aplicação web de criação e gestão de tarefas (Task Manager), seguindo boas práticas de arquitetura, código limpo, escalabilidade e manutenibilidade.
+
+A solução deve ser um Back-end (API REST) em .Net, com comunicação via HTTP usando JSON.
+
+🧩 Requisitos Funcionais
+
+A aplicação deve permitir:
+
+Criar tarefas
+Editar tarefas
+Excluir tarefas
+Listar tarefas
+Marcar tarefas como concluídas
+Definir prioridade (baixa, média, alta)
+Definir data de vencimento
+Filtrar tarefas por:
+Status (pendente, concluída)
+Prioridade
+Data
+Autenticação básica (JWT)
+
+🧠 Back-end
+🔹 Tecnologias
+
+.NET 8
+ASP.NET Core Web API
+Entity Framework Core
+MySQL como banco de dados
+Migrations para versionamento do banco
+Padrão REST
+JSON como formato de comunicação
+
+🔹 Arquitetura Back-end
+
+Arquitetura em camadas:
+API (Controllers)
+Application / Services
+Domain
+Infrastructure
+Uso de DTOs para entrada e saída
+Uso de AutoMapper
+Validações com FluentValidation
+Injeção de dependência nativa do .NET
+Logs básicos (ILogger)
+
+🔹 Banco de Dados
+
+MySQL
+
+Criação automática do banco via EF Core Migrations
+segue abaixo a connectioString:
+"MySqlConnection": {
+    "MySqlConnectionString": "Server=localhost;DataBase=ShoppingCartDb;Uid=root;Pwd=123;SslMode=None;"
+  },
+
+Entidades principais:
+Task
+User
+
+🔹 Entidade Exemplo – Task
+Id (Guid)
+Title (string)
+Description (string)
+IsCompleted (bool)
+Priority (enum)
+DueDate (DateTime)
+CreatedAt (DateTime)
+UpdatedAt (DateTime)
+
+🔹 Entidade Exemplo – User
+
+     Guid Id { get; set; }
+     string Name { get; set; } = string.Empty;
+     string Email { get; set; } = string.Empty;
+     string PasswordHash { get; set; } = string.Empty;
+     bool IsActive { get; set; } = true;
+
+     DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+     DateTime? UpdatedAt { get; set; }
+
+    // Relacionamento
+     ICollection<Task> Tasks { get; set; } = new List<Task>();
+
+
+🔐 Segurança (
+
+Autenticação via JWT
+Proteção de endpoints sensíveis
+CORS configurado para o front-end
+🔄 Integração Front-end ↔ Back-end
+API REST consumida via HttpClient
+Endpoints seguindo boas práticas REST:
+GET /api/tasks
+POST /api/tasks
+PUT /api/tasks/{id}
+DELETE /api/tasks/{id}
+
+🧪 Qualidade e Boas Práticas
+
+Código limpo e bem documentado
+Separação clara de responsabilidades
+Tratamento de erros padronizado
+Uso de async/await
+Padrões SOLID
+Padrão Repository e Unit of Work (quando aplicável)
+
+📦 Entregáveis Esperados
+
+Estrutura completa do projeto Back-end (.NET 8)
+Scripts de migrations para MySQL
+Exemplos de chamadas de API
+README explicando como rodar o projeto localmente
+
+Com essas informações acima descritas pode desenvolver os próximo passo posso:
+
+🔹 Gerar a arquitetura de pastas 
+🔹 Criar a API em .NET 8 com EF Core + MySQL
+🔹 Gerar um diagrama arquitetural
+🔹 Criar as migrations iniciais
+

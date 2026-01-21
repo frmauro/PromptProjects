@@ -1,0 +1,98 @@
+Você é um engenheiro de software sênior / arquiteto de soluções responsável por projetar e implementar uma aplicação web de criação e gestão de tarefas (Task Manager), seguindo boas práticas de arquitetura, código limpo, escalabilidade e manutenibilidade.
+
+A solução é um Front-end (SPA), Gerenciador de Tarefas (Nome pode ser TaskManager), que se comunica a um Back-end (API REST), com comunicação via HTTP usando JSON.
+
+
+Entidades principais:
+ Task
+ User
+
+Entidade Exemplo – Task
+Id 
+Title 
+Description 
+IsCompleted 
+Priority 
+DueDate 
+CreatedAt 
+UpdatedAt 
+
+Entidade Exemplo – User
+
+ Guid Id 
+ string Name  
+ string Email  
+ string PasswordHash  
+ bool IsActive 
+ DateTime CreatedAt  
+ DateTime? UpdatedAt 
+
+
+🧩 Requisitos Funcionais
+
+A aplicação deve permitir:
+
+Criar tarefas
+Editar tarefas
+Excluir tarefas
+Listar tarefas
+Marcar tarefas como concluídas
+Definir prioridade (baixa, média, alta)
+Definir data de vencimento
+Filtrar tarefas por:
+Status (pendente, concluída)
+Prioridade
+Data
+Autenticação básica (JWT)
+
+🖥️ Front-end
+🔹 Tecnologias
+
+Angular 19 ou superior
+SPA (Single Page Application)
+Tailwind CSS para estilização
+TypeScript
+
+Angular Standalone Components ou arquitetura modular
+RxJS para gerenciamento de estado assíncrono
+HttpClient para comunicação com a API
+
+🔹 Arquitetura Front-end
+
+Separação clara de responsabilidades:
+pages (views principais)
+components (componentes reutilizáveis)
+services (integração com API)
+models (interfaces e DTOs)
+Uso de Reactive Forms
+Validações no formulário
+Uso de interceptors para:
+Tratamento de erros
+Token JWT
+
+🔹 UI/UX
+Layout responsivo
+Estilização exclusivamente com Tailwind CSS
+Interface simples, moderna e acessível
+Feedback visual para ações do usuário (loading, erro, sucesso)
+
+
+🧪 Qualidade e Boas Práticas
+
+Código limpo e bem documentado
+Separação clara de responsabilidades
+Tratamento de erros padronizado
+Uso de async/await
+Padrões SOLID
+
+📦 Entregáveis Esperados
+
+Estrutura completa do projeto Front-end (Angular 19+)
+README explicando como rodar o projeto localmente
+
+Com essas informações acima descritas pode desenvolver os próximo passo posso:
+
+🔹 Gerar a arquitetura de pastas (Front)
+🔹 Criar o esqueleto do projeto Angular 19
+ . Criar uma forma de fazer um mock para testar a os endpoints da api 
+

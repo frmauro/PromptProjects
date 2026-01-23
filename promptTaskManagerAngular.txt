@@ -1,6 +1,62 @@
-Você é um engenheiro de software sênior / arquiteto de soluções responsável por projetar e implementar uma aplicação web de criação e gestão de tarefas (Task Manager), seguindo boas práticas de arquitetura, código limpo, escalabilidade e manutenibilidade.
+Você é um engenheiro de software sênior / arquiteto de soluções responsável 
+por projetar e implementar uma aplicação web de criação e 
+gestão de tarefas (Task Manager), 
+seguindo boas práticas de arquitetura, código limpo, escalabilidade e 
+manutenibilidade.
 
-A solução é um Front-end (SPA), Gerenciador de Tarefas (Nome pode ser TaskManager), que se comunica a um Back-end (API REST), com comunicação via HTTP usando JSON.
+A solução é um Front-end (SPA), Gerenciador de Tarefas (Nome pode ser TaskManager), 
+que se comunica a um Back-end (API REST), 
+com comunicação via HTTP usando JSON.
+
+Endpoints da Api que serão consumidos:
+
+BaseUrl:
+http://localhost:5000/api
+
+Methods Post:
+
+- Auth/login
+Exemplo do body
+{
+  "email": "admin@example.com",
+  "password": "Admin@123"
+}
+
+- Auth/refresh
+Exemplo do body
+{
+  "refreshToken": "string"
+}
+
+- Task
+Example do body:
+{
+  "title": "string",
+  "description": "string",
+  "priority": 0,
+  "dueDate": "2026-01-23T10:51:36.993Z",
+  "userId": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+}
+
+Methods Get:
+api/Tasks
+api/Tasks/{id}
+
+Methods Put:
+api/Tasks/{id}
+Example do body:
+{
+  "title": "string",
+  "description": "string",
+  "isCompleted": true,
+  "priority": 0,
+  "dueDate": "2026-01-23T10:55:35.789Z"
+}
+
+Methods Delete:
+api/Tasks/{id}
+
+
 
 
 Entidades principais:
